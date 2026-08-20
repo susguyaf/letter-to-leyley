@@ -1,0 +1,850 @@
+﻿```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Leyley ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb6d5, #ffddea, #fff1f7);
+    overflow-x: hidden;
+    color: #5a2942;
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.card {
+    background: rgba(255,255,255,0.9);
+    width: min(500px, 92%);
+    padding: 35px 25px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(120,30,70,.18);
+    backdrop-filter: blur(10px);
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+h1 {
+    color: #e83e7d;
+    font-size: 34px;
+}
+
+h2 {
+    color: #e84c86;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 14px 25px;
+    margin: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.mainBtn {
+    background: #ed4f8a;
+    color: white;
+}
+
+.secondaryBtn {
+    background: #ffe0ec;
+    color: #bd396c;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 260px;
+    height: 170px;
+    margin: 20px auto 35px;
+    position: relative;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff6f9f;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(150,30,70,.2);
+}
+
+.envelope-flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 95px solid #ff8db4;
+    transform-origin: top;
+    transition: 1s;
+    z-index: 3;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 120px;
+    background: white;
+    left: 7.5%;
+    top: 25px;
+    border-radius: 6px;
+    transition: 1s;
+    z-index: 2;
+    padding: 15px;
+    color: #e84c86;
+    font-weight: bold;
+}
+
+.envelope.open .letter {
+    transform: translateY(-80px);
+}
+
+/* QUESTIONS */
+
+.question {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.answer {
+    display: block;
+    width: 85%;
+    margin: 10px auto;
+    background: #fff0f6;
+    color: #bd396c;
+}
+
+.answer:hover {
+    background: #ffd1e3;
+}
+
+/* LOVE METER */
+
+.meter {
+    width: 100%;
+    height: 30px;
+    background: #ffe1ec;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 25px 0;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff4f87, #ff8db4);
+    border-radius: 20px;
+    transition: 1.2s;
+}
+
+.percent {
+    font-size: 30px;
+    font-weight: bold;
+    color: #e83e7d;
+}
+
+/* FINAL */
+
+.final-heart {
+    font-size: 100px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+.finalText {
+    font-size: 21px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* EXPLOSION */
+
+.explosion {
+    position: fixed;
+    pointer-events: none;
+    font-size: 25px;
+    animation: explode 1.8s forwards;
+    z-index: 999;
+}
+
+@keyframes explode {
+    from {
+        transform: translate(0,0) scale(.5);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(var(--x), var(--y)) scale(2);
+        opacity: 0;
+    }
+}
+
+#noBtn {
+    position: relative;
+}
+
+.small {
+    font-size: 14px;
+    opacity: .65;
+}
+
+/* MUSIC */
+
+.musicBtn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    background: rgba(255,255,255,.8);
+    color: #d73c76;
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="musicBtn" onclick="toggleMusic()">🎵 Music</button>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1">
+
+<div class="card">
+
+    <div style="font-size:60px;">💌</div>
+
+    <h1>You have a letter, Leyley...</h1>
+
+    <p>
+        But there's only one person who can open it. ❤️
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+
+        <div class="letter">
+            For Leyley ❤️
+        </div>
+
+        <div class="envelope-flap"></div>
+        <div class="envelope-body"></div>
+
+    </div>
+
+    <p class="small">
+        Tap the envelope 👆
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+<div class="card">
+
+    <div style="font-size:65px;">🥹</div>
+
+    <h1>Hey Leyley.</h1>
+
+    <p>
+        I made this little website specifically for you.
+    </p>
+
+    <p>
+        We're still at the beginning of our story...
+    </p>
+
+    <p>
+        So let's make some memories together. ❤️
+    </p>
+
+    <button class="mainBtn" onclick="nextScreen(3)">
+        Okayyy ❤️
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+<div class="card">
+
+    <div style="font-size:55px;">💭</div>
+
+    <h2>Question #1</h2>
+
+    <div class="question">
+        What's your favorite thing about us? 🥹
+    </div>
+
+    <button class="answer" onclick="questionAnswer(4)">
+        Our conversations 💬
+    </button>
+
+    <button class="answer" onclick="questionAnswer(4)">
+        Getting to know each other 🫶
+    </button>
+
+    <button class="answer" onclick="questionAnswer(4)">
+        Literally everything ❤️
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 4 -->
+
+<section class="screen" id="screen4">
+
+<div class="card">
+
+    <div style="font-size:55px;">💕</div>
+
+    <h2>Question #2</h2>
+
+    <div class="question">
+        Who loves the other person more?
+    </div>
+
+    <button class="answer" onclick="loveAnswer()">
+        Me 😌
+    </button>
+
+    <button class="answer" onclick="loveAnswer()">
+        Leyley 🥰
+    </button>
+
+    <button class="answer" onclick="loveAnswer()">
+        It's impossible to know ❤️
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 5 -->
+
+<section class="screen" id="screen5">
+
+<div class="card">
+
+    <div style="font-size:55px;">❤️</div>
+
+    <h1>Calculating love...</h1>
+
+    <div class="meter">
+
+        <div class="meter-fill" id="meterFill"></div>
+
+    </div>
+
+    <div class="percent" id="percent">
+        0%
+    </div>
+
+    <p id="meterText">
+        Hmm... let me calculate...
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 6 -->
+
+<section class="screen" id="screen6">
+
+<div class="card">
+
+    <div style="font-size:70px;">🌷</div>
+
+    <h1>We're just getting started...</h1>
+
+    <p class="finalText">
+        We might not have a million memories yet...
+    </p>
+
+    <p class="finalText">
+        but honestly, I can't wait to make them with you. ❤️
+    </p>
+
+    <button class="mainBtn" onclick="nextScreen(7)">
+        One last thing... 👀
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 7 -->
+
+<section class="screen" id="screen7">
+
+<div class="card">
+
+    <div class="final-heart">❤️</div>
+
+    <h1>Okay, serious question.</h1>
+
+    <p class="question">
+        Do you love me? 🥺
+    </p>
+
+    <button class="mainBtn" id="yesBtn" onclick="yesClicked()">
+        YES ❤️
+    </button>
+
+    <button class="secondaryBtn" id="noBtn">
+        No 😭
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 8 -->
+
+<section class="screen" id="screen8">
+
+<div class="card">
+
+    <div style="font-size:75px;">💖</div>
+
+    <h1>HAHA I KNEW IT 😭❤️</h1>
+
+    <p class="finalText">
+        You actually made it to the end...
+    </p>
+
+    <p class="finalText">
+        And honestly, I'm really happy that you're in my life. 🫶
+    </p>
+
+    <p class="finalText">
+        I can't wait to see where our story goes. ❤️
+    </p>
+
+    <h2>
+        I love you, Leyley. 🥹
+    </h2>
+
+    <button class="mainBtn" onclick="finalSurprise()">
+        One more surprise 🎁
+    </button>
+
+</div>
+
+</section>
+
+
+<!-- SCREEN 9 -->
+
+<section class="screen" id="screen9">
+
+<div class="card">
+
+    <div style="font-size:100px;">💝</div>
+
+    <h1>My final message...</h1>
+
+    <p class="finalText" id="typing"></p>
+
+    <p style="font-size:30px;">
+        ❤️ 💗 💖 💕 💓
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+    <source src="silly music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+/* SCREEN SYSTEM */
+
+function nextScreen(number) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+
+/* ENVELOPE */
+
+function openEnvelope() {
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        nextScreen(2);
+    }, 1500);
+}
+
+
+/* QUESTIONS */
+
+function questionAnswer(next) {
+
+    createExplosion();
+
+    setTimeout(() => {
+        nextScreen(next);
+    }, 500);
+}
+
+
+function loveAnswer() {
+
+    createExplosion();
+
+    setTimeout(() => {
+
+        nextScreen(5);
+
+        startMeter();
+
+    }, 500);
+}
+
+
+/* LOVE METER */
+
+function startMeter() {
+
+    let percent = 0;
+
+    const fill = document.getElementById("meterFill");
+    const number = document.getElementById("percent");
+    const text = document.getElementById("meterText");
+
+    const interval = setInterval(() => {
+
+        percent += 1;
+
+        fill.style.width = percent + "%";
+        number.textContent = percent + "%";
+
+        if(percent < 30) {
+            text.textContent =
+                "Okay... there's definitely something here 👀";
+        }
+
+        if(percent === 50) {
+            text.textContent =
+                "WAIT... this is getting serious 😭";
+        }
+
+        if(percent === 75) {
+            text.textContent =
+                "OH WOW ❤️";
+        }
+
+        if(percent === 100) {
+
+            text.textContent =
+                "ERROR: LOVE LEVEL TOO HIGH ❤️😭";
+
+            clearInterval(interval);
+
+            setTimeout(() => {
+                nextScreen(6);
+            }, 1800);
+        }
+
+    }, 25);
+}
+
+
+/* RUNAWAY NO BUTTON */
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+
+    const x = Math.random() * 220 - 110;
+    const y = Math.random() * 180 - 90;
+
+    noBtn.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+    noBtn.textContent =
+        ["No 😭", "Wait 😭", "Are you sure?", "NOPE 😂", "Try again ❤️"]
+        [Math.floor(Math.random() * 5)];
+}
+
+
+/* YES */
+
+function yesClicked() {
+
+    createExplosion();
+
+    setTimeout(() => {
+        nextScreen(8);
+    }, 700);
+}
+
+
+/* FINAL SURPRISE */
+
+function finalSurprise() {
+
+    nextScreen(9);
+
+    const message =
+        "Leyley, we're only at the beginning, but I'm already really happy that I get to call you mine. I hope we make a lot of silly, cute and unforgettable memories together. ❤️";
+
+    const typing = document.getElementById("typing");
+
+    typing.textContent = "";
+
+    let i = 0;
+
+    function type() {
+
+        if(i < message.length) {
+
+            typing.textContent += message.charAt(i);
+
+            i++;
+
+            setTimeout(type, 45);
+        }
+    }
+
+    type();
+
+    createExplosion();
+}
+
+
+/* HEART EXPLOSION */
+
+function createExplosion() {
+
+    const emojis = [
+        "❤️",
+        "💗",
+        "💖",
+        "💕",
+        "💓",
+        "💘",
+        "✨"
+    ];
+
+    for(let i = 0; i < 45; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "explosion";
+
+        heart.textContent =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        heart.style.setProperty(
+            "--x",
+            (Math.random() * 700 - 350) + "px"
+        );
+
+        heart.style.setProperty(
+            "--y",
+            (Math.random() * 700 - 350) + "px"
+        );
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1800);
+    }
+}
+
+
+/* FLOATING HEARTS */
+
+function floatingHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent =
+        ["❤️","💗","💕","💖","💓"]
+        [Math.floor(Math.random()*5)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(floatingHeart, 500);
+
+
+/* MUSIC */
+
+let musicPlaying = false;
+
+function toggleMusic() {
+
+    const music = document.getElementById("music");
+
+    if(musicPlaying) {
+
+        music.pause();
+
+        musicPlaying = false;
+
+    } else {
+
+        music.play().then(() => {
+
+            musicPlaying = true;
+
+        }).catch(() => {
+
+            alert("Make sure the file is named 'silly music.mp3' and is next to index.html ❤️");
+
+        });
+
+    }
+}
+
+</script>
+
+</body>
+</html>
+```
